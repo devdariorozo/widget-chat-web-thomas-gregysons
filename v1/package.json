@@ -1,0 +1,59 @@
+{
+  "name": "widget-chat-web-thomas-gregysons",
+  "version": "1.0.0",
+  "description": "Construido con node-express(v16.20.2) mysql2(v3.11.0) y jwt(v9.0.0), motor de plantillas handlebars() materialize()",
+  "main": "app.js",
+  "scripts": {
+    "testsoulchat": "node testing/testSoulChat.js",
+    "testwidget": "node testing/testWidget.js",
+    "dev": "nodemon app.js",
+    "qa": "node app.js",
+    "pro": "node app.js",
+    "docker:view": "docker compose ps",
+    "docker:up": "docker compose up --build",
+    "docker:logs": "docker compose logs -f",
+    "docker:down": "docker compose down"
+  },
+  "repository": {
+    "type": "git",
+    "url": "prueba"
+  },
+  "keywords": [
+    "widget",
+    "chat",
+    "web",
+    "thomas",
+    "gregysons",
+    "idc",
+    "exterior",
+    "chatbot"
+  ],
+  "author": "Ramón Darío Rozo Torres",
+  "license": "ISC",
+  "devDependencies": {
+    "eslint": "^9.8.0",
+    "nodemon": "^3.1.4",
+    "pino-pretty": "^13.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.922.0",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-fileupload": "^1.5.1",
+    "express-handlebars": "^8.0.1",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.30.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "node-cron": "^4.2.1",
+    "pino": "^10.1.0",
+    "pino-http": "^11.0.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}

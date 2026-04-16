@@ -1,0 +1,86 @@
+version: "3.9"
+
+services:
+  # 🚀 FastAPI App
+  widget_chat_web_thomas_gregysons:   
+    build: 
+      context: .
+    image: widget_chat_web_thomas_gregysons
+    container_name: widget_chat_web_thomas_gregysons
+    restart: always
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      - PROJECT_ENV=${PROJECT_ENV}
+      - DB_HOST=${DB_HOST}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_PORT=${DB_PORT}
+      - MAX_CONCURRENT_CONNECTIONS=${MAX_CONCURRENT_CONNECTIONS}
+      # Mejor experiencia con nodemon en volúmenes (Linux/WSL)
+      - CHOKIDAR_USEPOLLING=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    volumes:
+      - .:/app # Solo para desarrollo, puedes quitarlo en producción
+      - /app/node_modules # Solo para desarrollo, puedes quitarlo en producción
+    command: >
+        sh -c '
+          case "$PROJECT_ENV" in
+            QA|qa)   npm run qa  ;;
+            PRO|pro) npm run pro ;;
+            *)       npm run dev ;;
+          esac
+        '
+    # Configuración de recursos para docker compose para un solo contenedor
+    cpus: "1.00"
+    mem_limit: 1024m
+    mem_reservation: 512m
+
+    # Configuración de recursos para docker swarm / docker stack deploy para multi-contenedor
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 1024M
+        reservations:
+          cpus: '1.00'
+          memory: 512M
+
+  widget_chat_web_thomas_gregysons_testwidget:
+    profiles: [testwidget] # Comando docker compose up widget_chat_web_thomas_gregysons_testwidget
+    image: widget_chat_web_thomas_gregysons
+    network_mode: host
+    env_file:
+      - .env
+    depends_on:
+      - widget_chat_web_thomas_gregysons
+    restart: "no"
+    command: >
+      sh -c '
+        URL="${APP_URL}";
+        case "$URL" in
+          http://localhost:*|https://localhost:*)
+            URL="http://widget_chat_web_thomas_gregysons:${APP_PORT}"
+            ;;
+        esac
+        npm run testwidget -- "$URL"
+      '
+    # Configuración de recursos para docker compose para un solo contenedor
+    cpus: "1.00"
+    mem_limit: 1024m
+    mem_reservation: 512m
+
+    # Configuración de recursos para docker swarm / docker stack deploy para multi-contenedor
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 1024M
+        reservations:
+          cpus: '1.00'
+          memory: 512M
