@@ -1,1 +1,2 @@
-# widget-chat-web-thomas-gregysons
+# widget-web-thomas-gregysons
+Front para Thomas AI 

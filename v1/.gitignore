@@ -1,0 +1,12 @@
+# VARIABLES DE ENTORNO
+.env
+
+# MODULOS - LIBRERIAS
+/node_modules
+/package-lock.json
+
+# CARPETA LOGS
+/uploads/logs/*
+!/uploads/logs/.gitkeep
+
+
